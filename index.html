@@ -63,7 +63,7 @@
 
         /* Mod değiştirme butonu ( Telefon <-> PC ) */
         .mode-btn {
-            background: rgba(0, 20, 0, 0.85);
+            background: rgba(0, 20,  0, 0.85);
             color: #0f0;
             border: 1px solid #0f0;
             padding: 6px 10px;
@@ -340,8 +340,6 @@
 
         /* ============================================
            🔧 MANUEL MOD: TELEFON MODU ZORLAMASI
-           body'ye "force-mobile" class'ı eklenince
-           her ekranda küçük/kompakt görünüm zorlanır
            ============================================ */
         body.force-mobile #chatBox { padding: 10px 10px 5px 10px; }
         body.force-mobile .input-area { padding: 12px 12px 18px 12px; }
@@ -353,9 +351,7 @@
         body.force-mobile .lang-select,
         body.force-mobile .mode-btn { font-size: 11px; padding: 5px 8px; }
 
-        /* 🔧 MANUEL MOD: PC MODU ZORLAMASI
-           body'ye "force-pc" class'ı eklenince
-           her ekranda geniş/büyük görünüm zorlanır */
+        /* 🔧 MANUEL MOD: PC MODU ZORLAMASI */
         body.force-pc #chatBox { padding: 25px 20% 5px 20%; }
         body.force-pc .input-area { padding: 14px 20% 22px 20%; }
         body.force-pc .welcome-title { font-size: 90px; }
@@ -372,7 +368,6 @@
 
         <!-- ÜST SAĞ ARAÇ ÇUBUĞU: MOD TUŞU + DİL SEÇİCİ -->
         <div class="lang-area">
-            <!-- 📱💻 Telefon Mod / PC Mod değiştirici -->
             <button class="mode-btn" id="modeBtn" onclick="toggleMode()" title="Mod değiştir">🖥️ PC Mod</button>
             <select class="lang-select" id="langSelect" onchange="changeLanguage()">
                 <option value="tr">🇹🇷 Türkçe</option>
@@ -430,7 +425,7 @@
         /* ============================================
            AYARLAR - API BİLGİLERİ (YENİ ANAHTAR)
            ============================================ */
-        const OPENROUTER_API_KEY = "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";
+        const OPENROUTER_API_KEY = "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";
         const MODEL = "meta-llama/llama-3.3-70b-instruct"; // OpenRouter üzerinde ücretsiz güçlü model
 
         // Sohbet geçmişi (bağlam için saklanır)
@@ -441,14 +436,12 @@
 
         /* ============================================
            📱💻 MOD DEĞİŞTİRİCİ (TELEFON <-> PC)
-           Otomatik: cihazına göre | Telefon: kompakt | PC: geniş
            ============================================ */
         let viewMode = "auto"; // "auto" | "mobile" | "pc"
 
         function toggleMode() {
             const btn = document.getElementById("modeBtn");
 
-            // Sıradaki moda geç: auto -> mobile -> pc -> auto
             if (viewMode === "auto") {
                 viewMode = "mobile";
             } else if (viewMode === "mobile") {
@@ -459,17 +452,14 @@
 
             applyMode();
 
-            // Buton yazısını güncelle
             if (viewMode === "auto") btn.textContent = "🔄 Oto Mod";
             if (viewMode === "mobile") btn.textContent = "📱 Tel Mod";
             if (viewMode === "pc") btn.textContent = "🖥️ PC Mod";
         }
 
         function applyMode() {
-            // Önceki zorlama class'larını temizle
             document.body.classList.remove("force-mobile", "force-pc");
 
-            // Seçilen moda göre class ekle
             if (viewMode === "mobile") document.body.classList.add("force-mobile");
             if (viewMode === "pc") document.body.classList.add("force-pc");
         }
@@ -534,12 +524,10 @@
             currentLang = document.getElementById("langSelect").value;
             const t = uiTexts[currentLang];
 
-            // Arayüz metinlerini güncelle
             document.getElementById("welcomeTitle").textContent = t.greeting;
             document.getElementById("welcomeText").innerText = t.sub;
             document.getElementById("userInput").placeholder = t.placeholder;
 
-            // Dil değişince sohbet geçmişini sıfırla (yeni dilde context sağlanması için)
             chatHistory = [];
         }
 
@@ -553,7 +541,6 @@
             document.getElementById("userInput").focus();
         }
 
-        // Karşılama ekranına herhangi bir tıklamada sohbet açılır (araç çubuğu hariç)
         document.getElementById("welcomeScreen").addEventListener("click", openChat);
 
         function goBack() {
@@ -570,24 +557,19 @@
             const chatBox = document.getElementById("chatBox");
             const message = input.value.trim();
 
-            // Boş mesaj gönderilmesin
             if (!message) return;
 
-            // Sohbet ekranı açıksa geç
             if (document.getElementById("chatScreen").style.display === "none" || 
                 !document.getElementById("chatScreen").style.display) {
                 openChat();
             }
 
-            // Kullanıcı mesajını ekrana ekle
             input.value = "";
             input.style.height = "auto";
             addMessage(message, "user-msg");
 
-            // Geçmişe ekle
             chatHistory.push({ role: "user", content: message });
 
-            // "Yazıyor..." animasyonu göster
             const typingEl = document.createElement("div");
             typingEl.className = "typing";
             typingEl.innerHTML = "<span></span><span></span><span></span>";
@@ -595,7 +577,6 @@
             chatBox.scrollTop = chatBox.scrollHeight;
 
             try {
-                // OpenRouter API isteği
                 const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
                     method: "POST",
                     headers: {
@@ -613,7 +594,6 @@
                     })
                 });
 
-                // Hata kontrolü
                 if (!response.ok) {
                     const err = await response.text();
                     throw new Error(`API Hatası (${response.status}): ${err}`);
@@ -622,15 +602,12 @@
                 const data = await response.json();
                 const botReply = data.choices[0].message.content;
 
-                // Yazıyor animasyonunu kaldır, cevabı ekle
                 typingEl.remove();
                 addMessage(botReply, "bot-msg");
 
-                // Cevabı geçmişe ekle
                 chatHistory.push({ role: "assistant", content: botReply });
 
             } catch (error) {
-                // Hata mesajı göster
                 typingEl.remove();
                 addMessage("⚠️ Bağlantı hatası: " + error.message + "\nLütfen tekrar dene!", "bot-msg");
             }
@@ -662,7 +639,6 @@
         const canvas = document.getElementById("matrixCanvas");
         const ctx = canvas.getContext("2d");
 
-        // Canvas boyutlandırma (pencere değişince güncellenir)
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
@@ -670,38 +646,31 @@
         window.addEventListener("resize", resizeCanvas);
         resizeCanvas();
 
-        // Matrix karakterleri
         const matrixChars = "アイウエオカキクケコサシスセソ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         const fontSize = 16;
         let columns = Math.floor(canvas.width / fontSize);
         let drops = [];
 
-        // Her sütun için başlangıç konumu
         function initDrops() {
             columns = Math.floor(canvas.width / fontSize);
             drops = Array(columns).fill(0).map(() => Math.floor(Math.random() * -50));
         }
         initDrops();
 
-        // Animasyon döngüsü
         function drawMatrix() {
-            // Hayalet iz efekti (yarı şeffaf siyah)
             ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Yeşil karakterler
             ctx.fillStyle = "#0f0";
             ctx.font = fontSize + "px monospace";
 
             for (let i = 0; i < drops.length; i++) {
-                // Rastgele karakter seç
                 const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
                 const x = i * fontSize;
                 const y = drops[i] * fontSize;
 
                 ctx.fillText(char, x, y);
 
-                // Karakter en aşağıya ulaştıysa başa dön
                 if (y > canvas.height && Math.random() > 0.975) {
                     drops[i] = 0;
                 }
@@ -709,7 +678,6 @@
             }
         }
 
-        // Animasyonu başlat (milisaniyede bir kare)
         setInterval(drawMatrix, 45);
     </script>
 </body>
