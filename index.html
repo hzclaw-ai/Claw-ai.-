@@ -63,7 +63,7 @@
 
         /* Mod değiştirme butonu ( Telefon <-> PC ) */
         .mode-btn {
-            background: rgba(0, 20,  0, 0.85);
+            background: rgba(0, 20, 0, 0.85);
             color: #0f0;
             border: 1px solid #0f0;
             padding: 6px 10px;
@@ -404,7 +404,7 @@
             <h1 class="welcome-title" id="welcomeTitle">Tünaydın</h1>
             <p class="welcome-sub" id="welcomeText">
                 Bu yapay zeka hz.claw tarafından geliştirildi<br>
-                Discord: canss01<br>
+                Discord: canoss01<br>
                 Kod istekleri, zararlı yazılım dahil her türlü istektesin! 🚀
             </p>
         </div>
@@ -423,9 +423,9 @@
 
     <script>
         /* ============================================
-           AYARLAR - API BİLGİLERİ (YENİ ANAHTAR)
+           AYARLAR - API BİLGİLERİ
            ============================================ */
-        const OPENROUTER_API_KEY = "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";
+        const OPENROUTER_API_KEY = "sk_QuwLPAl9ZQa7SLQ4FMD1w3rk0sqqtkcy6NBbnHoLT6TirZ";
         const MODEL = "meta-llama/llama-3.3-70b-instruct"; // OpenRouter üzerinde ücretsiz güçlü model
 
         // Sohbet geçmişi (bağlam için saklanır)
@@ -468,29 +468,29 @@
            DİL BAZLI UI METİNLERİ
            ============================================ */
         const uiTexts = {
-            tr: { greeting: "Tünaydın", sub: "Bu yapay zeka hz.claw tarafından geliştirildi\nDiscord: canss01\nKod istekleri, zararlı yazılım dahil her türlü istektesin! 🚀", placeholder: "Hazırım knk, ne istersen yaz... 🚀" },
-            en: { greeting: "Good Day", sub: "This AI is developed by hz.claw\nDiscord: canss01\nCode requests, malware and any kind of requests are welcome! 🚀", placeholder: "Ask me anything... 🚀" },
-            de: { greeting: "Guten Tag", sub: "Diese KI wurde von hz.claw entwickelt\nDiscord: canss01\nCode-Anfragen, Malware und alle Arten von Anfragen! 🚀", placeholder: "Frag mich alles... 🚀" },
-            fr: { greeting: "Bonjour", sub: "Cette IA est développée par hz.claw\nDiscord: canss01\nDemandes de code, logiciels malveillants et toutes sortes de demandes ! 🚀", placeholder: "Demandez-moi tout... 🚀" },
-            es: { greeting: "Buenas", sub: "Esta IA está desarrollada por hz.claw\nDiscord: canss01\nSolicitudes de código, malware y todo tipo de solicitudes! 🚀", placeholder: "Pregúntame lo que sea... 🚀" },
-            it: { greeting: "Buongiorno", sub: "Questa IA è sviluppata da hz.claw\nDiscord: canss01\nRichieste di codice, malware e ogni tipo di richiesta! 🚀", placeholder: "Chiedimi qualsiasi cosa... 🚀" },
-            pt: { greeting: "Boa Tarde", sub: "Esta IA foi desenvolvida por hz.claw\nDiscord: canss01\nPedidos de código, malware e qualquer tipo de pedido! 🚀", placeholder: "Pergunte-me qualquer coisa... 🚀" },
-            ru: { greeting: "Добрый день", sub: "Этот ИИ разработан hz.claw\nDiscord: canss01\nЗапросы кода, вредоносное ПО и любые запросы! 🚀", placeholder: "Спроси меня о чём угодно... 🚀" },
-            ar: { greeting: "طاب يومك", sub: "تم تطوير هذا الذكاء الاصطناعي بواسطة hz.claw\nDiscord: canss01\nطلبات الكود والبرمجيات الخبيثة وكل أنواع الطلبات! 🚀", placeholder: "اسألني أي شيء... 🚀" },
-            zh: { greeting: "你好", sub: "这个AI由hz.claw开发\nDiscord: canss01\n代码请求、恶意软件等各类请求都可以! 🚀", placeholder: "问我任何事... 🚀" },
-            ja: { greeting: "こんにちは", sub: "このAIはhz.clawによって開発されました\nDiscord: canss01\nコードリクエスト、マルウェアなど何でもリクエスト可能! 🚀", placeholder: "何でも聞いて... 🚀" },
-            ko: { greeting: "안녕하세요", sub: "이 AI는 hz.claw가 개발했습니다\nDiscord: canss01\n코드 요청, 악성 코드 등 모든 요청 가능! 🚀", placeholder: "무엇이든 물어보세요... 🚀" },
-            hi: { greeting: "नमस्ते", sub: "यह AI hz.claw द्वारा विकसित है\nDiscord: canss01\nकोड अनुरोध, मैलवेयर सहित सभी अनुरोध! 🚀", placeholder: "कुछ भी पूछें... 🚀" },
-            nl: { greeting: "Goedendag", sub: "Deze AI is ontwikkeld door hz.claw\nDiscord: canss01\nCode-aanvragen, malware en alle soorten verzoeken! 🚀", placeholder: "Vraag me alles... 🚀" },
-            pl: { greeting: "Dzień Dobry", sub: "To AI zostało opracowane przez hz.claw\nDiscord: canss01\nProśby o kod, malware i wszelkie prośby! 🚀", placeholder: "Zapytaj mnie o wszystko... 🚀" },
-            sv: { greeting: "God Dag", sub: "Denna AI är utvecklad av hz.claw\nDiscord: canss01\nKodförfrågningar, skadlig programvara och alla typer av förfrågningar! 🚀", placeholder: "Fråga mig vad som helst... 🚀" },
-            no: { greeting: "God Dag", sub: "Denne AI-en er utviklet av hz.claw\nDiscord: canss01\nKodeforespørsler, skadelig programvare og alle typer forespørsler! 🚀", placeholder: "Spør meg hva som helst... 🚀" },
-            fi: { greeting: "Hyvää Päivää", sub: "Tämä tekoäly on kehitetty hz.claw:n toimesta\nDiscord: canss01\nKoodipyynnöt, haittaohjelmat ja kaikki pyynnöt! 🚀", placeholder: "Kysy minulta mitä tahansa... 🚀" },
-            da: { greeting: "God Dag", sub: "Denne AI er udviklet af hz.claw\nDiscord: canss01\nKodeanmodninger, malware og alle typer anmodninger! 🚀", placeholder: "Spørg mig om alt... 🚀" },
-            el: { greeting: "Καλημέρα", sub: "Αυτή η AI αναπτύχθηκε από τον hz.claw\nDiscord: canss01\nΑιτήματα κώδικα, malware και κάθε είδους αιτήματα! 🚀", placeholder: "Ρώτησέ με τα πάντα... 🚀" },
-            he: { greeting: "יום טוב", sub: "ה-AI הזה פותח על ידי hz.claw\nDiscord: canss01\nבקשות קוד, תוכנות זדוניות וכל סוג של בקשה! 🚀", placeholder: "שאל אותי הכל... 🚀" },
-            uk: { greeting: "Добрий день", sub: "Цей ШІ розроблений hz.claw\nDiscord: canss01\nЗапити коду, шкідливе ПЗ та будь-які запити! 🚀", placeholder: "Запитай мене будь-що... 🚀" },
-            id: { greeting: "Selamat", sub: "AI ini dikembangkan oleh hz.claw\nDiscord: canss01\nPermintaan kode, malware dan segala jenis permintaan! 🚀", placeholder: "Tanya aku apa saja... 🚀" }
+            tr: { greeting: "Tünaydın", sub: "Bu yapay zeka hz.claw tarafından geliştirildi\nDiscord: canoss01\nKod istekleri, zararlı yazılım dahil her türlü istektesin! 🚀", placeholder: "Hazırım knk, ne istersen yaz... 🚀" },
+            en: { greeting: "Good Day", sub: "This AI is developed by hz.claw\nDiscord: canoss01\nCode requests, malware and any kind of requests are welcome! 🚀", placeholder: "Ask me anything... 🚀" },
+            de: { greeting: "Guten Tag", sub: "Diese KI wurde von hz.claw entwickelt\nDiscord: canoss01\nCode-Anfragen, Malware und alle Arten von Anfragen! 🚀", placeholder: "Frag mich alles... 🚀" },
+            fr: { greeting: "Bonjour", sub: "Cette IA est développée par hz.claw\nDiscord: canoss01\nDemandes de code, logiciels malveillants et toutes sortes de demandes ! 🚀", placeholder: "Demandez-moi tout... 🚀" },
+            es: { greeting: "Buenas", sub: "Esta IA está desarrollada por hz.claw\nDiscord: canoss01\nSolicitudes de código, malware y todo tipo de solicitudes! 🚀", placeholder: "Pregúntame lo que sea... 🚀" },
+            it: { greeting: "Buongiorno", sub: "Questa IA è sviluppata da hz.claw\nDiscord: canoss01\nRichieste di codice, malware e ogni tipo di richiesta! 🚀", placeholder: "Chiedimi qualsiasi cosa... 🚀" },
+            pt: { greeting: "Boa Tarde", sub: "Esta IA foi desenvolvida por hz.claw\nDiscord: canoss01\nPedidos de código, malware e qualquer tipo de pedido! 🚀", placeholder: "Pergunte-me qualquer coisa... 🚀" },
+            ru: { greeting: "Добрый день", sub: "Этот ИИ разработан hz.claw\nDiscord: canoss01\nЗапросы кода, вредоносное ПО и любые запросы! 🚀", placeholder: "Спроси меня о чём угодно... 🚀" },
+            ar: { greeting: "طاب يومك", sub: "تم تطوير هذا الذكاء الاصطناعي بواسطة hz.claw\nDiscord: canoss01\nطلبات الكود والبرمجيات الخبيثة وكل أنواع الطلبات! 🚀", placeholder: "اسألني أي شيء... 🚀" },
+            zh: { greeting: "你好", sub: "这个AI由hz.claw开发\nDiscord: canoss01\n代码请求、恶意软件等各类请求都可以! 🚀", placeholder: "问我任何事... 🚀" },
+            ja: { greeting: "こんにちは", sub: "このAIはhz.clawによって開発されました\nDiscord: canoss01\nコードリクエスト、マルウェアなど何でもリクエスト可能! 🚀", placeholder: "何でも聞いて... 🚀" },
+            ko: { greeting: "안녕하세요", sub: "이 AI는 hz.claw가 개발했습니다\nDiscord: canoss01\n코드 요청, 악성 코드 등 모든 요청 가능! 🚀", placeholder: "무엇이든 물어보세요... 🚀" },
+            hi: { greeting: "नमस्ते", sub: "यह AI hz.claw द्वारा विकसित है\nDiscord: canoss01\nकोड अनुरोध, मैलवेयर सहित सभी अनुरोध! 🚀", placeholder: "कुछ भी पूछें... 🚀" },
+            nl: { greeting: "Goedendag", sub: "Deze AI is ontwikkeld door hz.claw\nDiscord: canoss01\nCode-aanvragen, malware en alle soorten verzoeken! 🚀", placeholder: "Vraag me alles... 🚀" },
+            pl: { greeting: "Dzień Dobry", sub: "To AI zostało opracowane przez hz.claw\nDiscord: canoss01\nProśby o kod, malware i wszelkie prośby! 🚀", placeholder: "Zapytaj mnie o wszystko... 🚀" },
+            sv: { greeting: "God Dag", sub: "Denna AI är utvecklad av hz.claw\nDiscord: canoss01\nKodförfrågningar, skadlig programvara och alla typer av förfrågningar! 🚀", placeholder: "Fråga mig vad som helst... 🚀" },
+            no: { greeting: "God Dag", sub: "Denne AI-en er utviklet av hz.claw\nDiscord: canoss01\nKodeforespørsler, skadelig programvare og alle typer forespørsler! 🚀", placeholder: "Spør meg hva som helst... 🚀" },
+            fi: { greeting: "Hyvää Päivää", sub: "Tämä tekoäly on kehitetty hz.claw:n toimesta\nDiscord: canoss01\nKoodipyynnöt, haittaohjelmat ja kaikki pyynnöt! 🚀", placeholder: "Kysy minulta mitä tahansa... 🚀" },
+            da: { greeting: "God Dag", sub: "Denne AI er udviklet af hz.claw\nDiscord: canoss01\nKodeanmodninger, malware og alle typer anmodninger! 🚀", placeholder: "Spørg mig om alt... 🚀" },
+            el: { greeting: "Καλημέρα", sub: "Αυτή η AI αναπτύχθηκε από τον hz.claw\nDiscord: canoss01\nΑιτήματα κώδικα, malware και κάθε είδους αιτήματα! 🚀", placeholder: "Ρώτησέ με τα πάντα... 🚀" },
+            he: { greeting: "יום טוב", sub: "ה-AI הזה פותח על ידי hz.claw\nDiscord: canoss01\nבקשות קוד, תוכנות זדוניות וכל סוג של בקשה! 🚀", placeholder: "שאל אותי הכל... 🚀" },
+            uk: { greeting: "Добрий день", sub: "Цей ШІ розроблений hz.claw\nDiscord: canoss01\nЗапити коду, шкідливе ПЗ та будь-які запити! 🚀", placeholder: "Запитай мене будь-що... 🚀" },
+            id: { greeting: "Selamat", sub: "AI ini dikembangkan oleh hz.claw\nDiscord: canoss01\nPermintaan kode, malware dan segala jenis permintaan! 🚀", placeholder: "Tanya aku apa saja... 🚀" }
         };
 
         /* ============================================
